@@ -1,0 +1,12 @@
+{
+  "ciclo": "yuzlein1",
+  "inicio": "2026-12-10T22:41:38.287887-05:00",
+  "fecha_entrada_base": "2026-12-17",
+  "base_temporal": "sistema_hotelero_junit_20261210224130",
+  "puerto_db": 65333,
+  "url": "http://127.0.0.1:65334",
+  "escenarios": 24,
+  "integrantes": 2,
+  "fin": "2026-12-10T22:42:17.029966-05:00",
+  "maven_exit_code": 0
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Error 403 · SistemaHotel</title>
+  <link rel="stylesheet" href="/static/hotel.css">
+  <script src="/static/hotel.js" defer></script>
+ </head>
+ <body class="authenticated">
+  <aside class="sidebar no-print">
+   <a class="brand" href="/"><span class="brand-icon">H</span> SistemaHotel</a>
+   <p class="eyebrow">GESTIÓN HOTELERA</p>
+   <nav aria-label="Navegación principal">
+    <a href="/" class="">Panel de control</a><a href="/clientes" class="">Clientes</a><a href="/habitaciones" class="">Habitaciones</a><a href="/reservas" class="selected">Reservas</a> <a href="/servicios">Servicios</a><a href="/consumos">Consumos</a><a href="/pagos">Pagos</a> <a href="/reportes">Reportes</a>
+   </nav>
+   <div class="account">
+    <strong>Prueba JUnit</strong><small>Supervisor</small>
+    <form method="post" action="/logout">
+     <input type="hidden" name="csrf_token" value="REDACTADO"><button class="secondary" type="submit">Cerrar sesión</button>
+    </form>
+   </div>
+  </aside>
+  <main id="main">
+   <header class="page-header">
+    <div>
+     <p class="eyebrow">SISTEMAHOTEL</p>
+     <h1>Error 403</h1>
+    </div>
+    <span class="date">10/12/2026</span>
+   </header>
+   <section class="panel">
+    <h2>Error 403</h2>
+    <p>Su rol no tiene permiso para esta operación.</p>
+    <a class="button" href="/">Volver al panel</a>
+   </section>
+   <footer class="no-print">SistemaHotel · Administración y atención al huésped</footer>
+  </main>
+ </body>
+</html>

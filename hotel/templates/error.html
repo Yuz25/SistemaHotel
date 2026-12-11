@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block content %}<section class="panel"><h2>{{ title }}</h2><p>{{ message }}</p><a class="button" href="{{ '/' if g.user else '/login' }}">{{ 'Volver al panel' if g.user else 'Iniciar sesión' }}</a></section>{% endblock %}

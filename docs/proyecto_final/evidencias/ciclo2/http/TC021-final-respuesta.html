@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Reservas · SistemaHotel</title>
+  <link rel="stylesheet" href="/static/hotel.css">
+  <script src="/static/hotel.js" defer></script>
+ </head>
+ <body class="authenticated">
+  <aside class="sidebar no-print">
+   <a class="brand" href="/"><span class="brand-icon">H</span> SistemaHotel</a>
+   <p class="eyebrow">GESTIÓN HOTELERA</p>
+   <nav aria-label="Navegación principal">
+    <a href="/" class="">Panel de control</a><a href="/clientes" class="">Clientes</a><a href="/habitaciones" class="">Habitaciones</a><a href="/reservas" class="selected">Reservas</a> <a href="/checkin">Check-in</a><a href="/checkout">Check-out</a> <a href="/servicios">Servicios</a><a href="/consumos">Consumos</a><a href="/pagos">Pagos</a> <a href="/reportes">Reportes</a> <a href="/usuarios">Usuarios</a>
+   </nav>
+   <div class="account">
+    <strong>Prueba JUnit</strong><small>Administrador</small>
+    <form method="post" action="/logout">
+     <input type="hidden" name="csrf_token" value="REDACTADO"><button class="secondary" type="submit">Cerrar sesión</button>
+    </form>
+   </div>
+  </aside>
+  <main id="main">
+   <header class="page-header">
+    <div>
+     <p class="eyebrow">SISTEMAHOTEL</p>
+     <h1>Reservas</h1>
+    </div>
+    <span class="date">08/12/2026</span>
+   </header>
+   <div class="alert error" role="alert">La habitación está en mantenimiento.</div>
+   <section class="panel">
+    <h2>Consultar disponibilidad</h2>
+    <p class="hint">Las habitaciones se filtran por fechas, capacidad y mantenimiento. La salida no ocupa una noche adicional.</p>
+    <form method="get" class="form-grid">
+     <label>Fecha de entrada<input type="date" name="fecha_entrada" value="2026-12-15" required></label><label>Fecha de salida<input type="date" name="fecha_salida" value="2026-12-17" required></label><label>Huéspedes<input type="number" name="cantidad_huespedes" value="2" min="1" step="1" required></label>
+     <div class="actions full">
+      <button name="buscar" value="1" type="submit">Buscar habitaciones</button>
+     </div>
+    </form>
+    <p class="result">12 habitaciones disponibles.</p>
+    <h2>Nueva reserva</h2>
+    <form method="post" id="booking-form" class="form-grid">
+     <input type="hidden" name="csrf_token" value="REDACTADO"> <input type="hidden" name="fecha_entrada" value="2026-12-15"><input type="hidden" name="fecha_salida" value="2026-12-17"><input type="hidden" name="cantidad_huespedes" value="2"> <label>Cliente<select name="id_cliente" required><option value="">Seleccione</option><option value="1" selected>Ana Prueba · CED-8-123-456</option></select></label> <label>Habitación<select name="id_habitacion" id="room-select" required><option value="">Seleccione</option><option value="4" data-rate="100.00">J004 · Sencilla · B/. 100.00/noche · capacidad 2</option><option value="5" data-rate="100.00">J005 · Sencilla · B/. 100.00/noche · capacidad 2</option><option value="6" data-rate="100.00">J006 · Sencilla · B/. 100.00/noche · capacidad 2</option><option value="7" data-rate="100.00">J007 · Sencilla · B/. 100.00/noche · capacidad 2</option><option value="10" data-rate="100.00">J010 · Sencilla · B/. 100.00/noche · capacidad 2</option><option value="13" data-rate="100.00">J013 · Sencilla · B/. 100.00/noche · capacidad 2</option><option value="14" data-rate="100.00">J014 · Sencilla · B/. 100.00/noche · capacidad 2</option><option value="15" data-rate="100.00">J015 · Sencilla · B/. 100.00/noche · capacidad 2</option><option value="17" data-rate="100.00">J017 · Sencilla · B/. 100.00/noche · capacidad 2</option><option value="18" data-rate="100.00">J018 · Sencilla · B/. 100.00/noche · capacidad 2</option><option value="23" data-rate="100.00">J023 · Sencilla · B/. 100.00/noche · capacidad 2</option><option value="24" data-rate="100.00">J024 · Sencilla · B/. 100.00/noche · capacidad 2</option></select></label> <label>Estado inicial<select name="id_estado_reserva"><option value="1">Pendiente</option><option value="2" selected>Confirmada</option></select></label> <label>Descuento fijo (B/.)<input type="number" id="discount" name="descuento" value="0.00" min="0" step="0.01" required></label><label class="full">Observaciones<textarea name="observaciones" maxlength="500">TC021</textarea></label>
+     <p class="summary full" id="booking-summary" aria-live="polite">Seleccione habitación para ver el total estimado.</p>
+     <p class="hint full">El impuesto del 7% se calcula sobre hospedaje y servicios antes del descuento. El descuento no puede superar el subtotal de hospedaje.</p>
+     <button type="submit">Registrar reserva</button>
+    </form>
+   </section>
+   <section class="panel">
+    <h2>Reservas registradas</h2>
+    <form class="search" method="get">
+     <label class="grow">Buscar cliente, documento o reserva<input name="q" value=""></label><button type="submit">Buscar</button>
+    </form>
+    <div class="table-wrap">
+     <table>
+      <thead>
+       <tr>
+        <th>ID</th>
+        <th>Cliente</th>
+        <th>Habitación</th>
+        <th>Entrada / salida</th>
+        <th>Estado</th>
+        <th>Descuento</th>
+        <th>Total</th>
+        <th>Pagado</th>
+        <th>Saldo</th>
+        <th>Acciones</th>
+       </tr>
+      </thead>
+      <tbody>
+       <tr>
+        <td>#11</td>
+        <td>Ana Prueba</td>
+        <td>J020</td>
+        <td>2026-12-17
+         <br>
+         2026-12-19</td>
+        <td><span class="badge">Confirmada</span></td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td class="actions-cell">
+         <form method="post" action="/reservas/11/cancelar" class="inline" data-confirm="¿Cancelar esta reserva? Solo es posible sin pagos ni consumos.">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="danger">Cancelar</button>
+         </form>
+        </td>
+       </tr>
+       <tr>
+        <td>#10</td>
+        <td>Ana Prueba</td>
+        <td>J020</td>
+        <td>2026-12-15
+         <br>
+         2026-12-17</td>
+        <td><span class="badge">Confirmada</span></td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td class="actions-cell">
+         <form method="post" action="/reservas/10/cancelar" class="inline" data-confirm="¿Cancelar esta reserva? Solo es posible sin pagos ni consumos.">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="danger">Cancelar</button>
+         </form>
+        </td>
+       </tr>
+       <tr>
+        <td>#9</td>
+        <td>Ana Prueba</td>
+        <td>J019</td>
+        <td>2026-12-15
+         <br>
+         2026-12-17</td>
+        <td><span class="badge">Confirmada</span></td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td class="actions-cell">
+         <form method="post" action="/reservas/9/cancelar" class="inline" data-confirm="¿Cancelar esta reserva? Solo es posible sin pagos ni consumos.">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="danger">Cancelar</button>
+         </form>
+        </td>
+       </tr>
+       <tr>
+        <td>#8</td>
+        <td>Ana Prueba</td>
+        <td>J016</td>
+        <td>2026-12-15
+         <br>
+         2026-12-17</td>
+        <td><span class="badge">Confirmada</span></td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td class="actions-cell">
+         <form method="post" action="/reservas/8/cancelar" class="inline" data-confirm="¿Cancelar esta reserva? Solo es posible sin pagos ni consumos.">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="danger">Cancelar</button>
+         </form>
+        </td>
+       </tr>
+       <tr>
+        <td>#7</td>
+        <td>Ana Prueba</td>
+        <td>J012</td>
+        <td>2026-12-15
+         <br>
+         2026-12-17</td>
+        <td><span class="badge">Confirmada</span></td>
+        <td>B/. 200.00</td>
+        <td>B/. 14.00</td>
+        <td>B/. 0.00</td>
+        <td>B/. 14.00</td>
+        <td class="actions-cell">
+         <form method="post" action="/reservas/7/cancelar" class="inline" data-confirm="¿Cancelar esta reserva? Solo es posible sin pagos ni consumos.">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="danger">Cancelar</button>
+         </form>
+        </td>
+       </tr>
+       <tr>
+        <td>#6</td>
+        <td>Ana Prueba</td>
+        <td>J011</td>
+        <td>2026-12-15
+         <br>
+         2026-12-17</td>
+        <td><span class="badge">Confirmada</span></td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td class="actions-cell">
+         <form method="post" action="/reservas/6/cancelar" class="inline" data-confirm="¿Cancelar esta reserva? Solo es posible sin pagos ni consumos.">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="danger">Cancelar</button>
+         </form>
+        </td>
+       </tr>
+       <tr>
+        <td>#5</td>
+        <td>Ana Prueba</td>
+        <td>J009</td>
+        <td>2026-12-15
+         <br>
+         2026-12-17</td>
+        <td><span class="badge">Confirmada</span></td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td class="actions-cell">
+         <form method="post" action="/reservas/5/cancelar" class="inline" data-confirm="¿Cancelar esta reserva? Solo es posible sin pagos ni consumos.">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="danger">Cancelar</button>
+         </form>
+        </td>
+       </tr>
+       <tr>
+        <td>#4</td>
+        <td>Ana Prueba</td>
+        <td>J008</td>
+        <td>2026-12-15
+         <br>
+         2026-12-17</td>
+        <td><span class="badge">Confirmada</span></td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td class="actions-cell">
+         <form method="post" action="/reservas/4/cancelar" class="inline" data-confirm="¿Cancelar esta reserva? Solo es posible sin pagos ni consumos.">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="danger">Cancelar</button>
+         </form>
+        </td>
+       </tr>
+       <tr>
+        <td>#3</td>
+        <td>Ana Prueba</td>
+        <td>J003</td>
+        <td>2026-12-15
+         <br>
+         2026-12-16</td>
+        <td><span class="badge">Confirmada</span></td>
+        <td>B/. 0.00</td>
+        <td>B/. 107.00</td>
+        <td>B/. 0.00</td>
+        <td>B/. 107.00</td>
+        <td class="actions-cell">
+         <form method="post" action="/reservas/3/cancelar" class="inline" data-confirm="¿Cancelar esta reserva? Solo es posible sin pagos ni consumos.">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="danger">Cancelar</button>
+         </form>
+        </td>
+       </tr>
+       <tr>
+        <td>#2</td>
+        <td>Ana Prueba</td>
+        <td>J002</td>
+        <td>2026-12-15
+         <br>
+         2026-12-17</td>
+        <td><span class="badge">Confirmada</span></td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td class="actions-cell">
+         <form method="post" action="/reservas/2/cancelar" class="inline" data-confirm="¿Cancelar esta reserva? Solo es posible sin pagos ni consumos.">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="danger">Cancelar</button>
+         </form>
+        </td>
+       </tr>
+       <tr>
+        <td>#1</td>
+        <td>Ana Prueba</td>
+        <td>J001</td>
+        <td>2026-12-15
+         <br>
+         2026-12-17</td>
+        <td><span class="badge">Pendiente</span></td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td>B/. 0.00</td>
+        <td>B/. 214.00</td>
+        <td class="actions-cell">
+         <form method="post" action="/reservas/1/confirmar" class="inline">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="small">Confirmar</button>
+         </form>
+         <form method="post" action="/reservas/1/cancelar" class="inline" data-confirm="¿Cancelar esta reserva? Solo es posible sin pagos ni consumos.">
+          <input type="hidden" name="csrf_token" value="REDACTADO"><button type="submit" class="danger">Cancelar</button>
+         </form>
+        </td>
+       </tr>
+      </tbody>
+     </table>
+    </div>
+   </section>
+   <footer class="no-print">SistemaHotel · Administración y atención al huésped</footer>
+  </main>
+ </body>
+</html>

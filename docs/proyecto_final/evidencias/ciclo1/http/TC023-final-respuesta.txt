@@ -1,0 +1,2 @@
+HTTP 403
+Error 403 · SistemaHotel H SistemaHotel GESTIÓN HOTELERA Panel de controlClientesHabitacionesReservas ServiciosConsumosPagos Reportes Prueba JUnitSupervisor Cerrar sesión SISTEMAHOTEL Error 403 08/12/2026 Error 403 Su rol no tiene permiso para esta operación. Volver al panel SistemaHotel · Administración y atención al huésped

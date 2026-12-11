@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ title }} · SistemaHotel</title><link rel="stylesheet" href="{{ url_for('static',filename='hotel.css') }}">
+<script src="{{ url_for('static',filename='hotel.js') }}" defer></script></head>
+<body class="{{ 'authenticated' if g.user else 'guest' }}">
+{% if g.user %}<aside class="sidebar no-print"><a class="brand" href="{{ url_for('web.dashboard') }}"><span class="brand-icon">H</span> SistemaHotel</a><p class="eyebrow">GESTIÓN HOTELERA</p>
+<nav aria-label="Navegación principal">
+{% for path,label in [('/','Panel de control'),('/clientes','Clientes'),('/habitaciones','Habitaciones'),('/reservas','Reservas')] %}<a href="{{ path }}" class="{{ 'selected' if request.path==path else '' }}">{{ label }}</a>{% endfor %}
+{% if can_write('reservas') %}<a href="/checkin">Check-in</a><a href="/checkout">Check-out</a>{% endif %}
+<a href="/servicios">Servicios</a><a href="/consumos">Consumos</a><a href="/pagos">Pagos</a>
+{% if g.user.nombre_rol in ['Administrador','Supervisor'] %}<a href="/reportes">Reportes</a>{% endif %}
+{% if g.user.nombre_rol=='Administrador' %}<a href="/usuarios">Usuarios</a>{% endif %}</nav>
+<div class="account"><strong>{{ g.user.primer_nombre }} {{ g.user.primer_apellido }}</strong><small>{{ g.user.nombre_rol }}</small>
+<form method="post" action="/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="secondary" type="submit">Cerrar sesión</button></form></div></aside>{% endif %}
+<main id="main"><header class="page-header"><div><p class="eyebrow">SISTEMAHOTEL</p><h1>{{ title }}</h1></div>{% if g.user %}<span class="date">{{ today.strftime('%d/%m/%Y') }}</span>{% endif %}</header>
+{% for category,message in get_flashed_messages(with_categories=true) %}<div class="alert {{ category }}" role="alert">{{ message }}</div>{% endfor %}
+{% block content %}{% endblock %}
+<footer class="no-print">SistemaHotel · Administración y atención al huésped</footer></main></body></html>

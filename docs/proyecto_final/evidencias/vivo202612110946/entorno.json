@@ -1,0 +1,12 @@
+{
+  "ciclo": "vivo202612110946",
+  "inicio": "2026-12-11T09:46:39.562055-05:00",
+  "fecha_entrada_base": "2026-12-18",
+  "base_temporal": "sistema_hotelero_junit_20261211094629",
+  "puerto_db": 58171,
+  "url": "http://127.0.0.1:58172",
+  "escenarios": 24,
+  "integrantes": 2,
+  "fin": "2026-12-11T09:47:25.123436-05:00",
+  "maven_exit_code": 0
+}

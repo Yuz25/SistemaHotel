@@ -1,0 +1,218 @@
+[
+  {
+    "id": "TC001",
+    "integrante": 1,
+    "escenario": "Registro pendiente válido",
+    "tecnica": "CE",
+    "datos": "Estado=Pendiente; 2 noches; 2 huéspedes; descuento=0",
+    "esperado": "Reserva Pendiente; total B/.214.00",
+    "prerequisito": "Cliente activo; habitación J001, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC002",
+    "integrante": 1,
+    "escenario": "Registro confirmado válido",
+    "tecnica": "CE",
+    "datos": "Estado=Confirmada; 2 noches; 2 huéspedes; descuento=0",
+    "esperado": "Reserva Confirmada; total B/.214.00",
+    "prerequisito": "Cliente activo; habitación J002, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC003",
+    "integrante": 1,
+    "escenario": "Estancia mínima de una noche",
+    "tecnica": "AVL",
+    "datos": "Salida=entrada+1 día",
+    "esperado": "Registrar; total B/.107.00",
+    "prerequisito": "Cliente activo; habitación J003, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC004",
+    "integrante": 1,
+    "escenario": "Entrada igual a salida",
+    "tecnica": "AVL",
+    "datos": "Salida=entrada",
+    "esperado": "Rechazar; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J004, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC005",
+    "integrante": 1,
+    "escenario": "Salida anterior a entrada",
+    "tecnica": "CE",
+    "datos": "Salida=entrada−1 día",
+    "esperado": "Rechazar; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J005, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC006",
+    "integrante": 1,
+    "escenario": "Cliente obligatorio",
+    "tecnica": "CE",
+    "datos": "Cliente vacío",
+    "esperado": "Rechazar; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J006, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC007",
+    "integrante": 1,
+    "escenario": "Huéspedes bajo el mínimo",
+    "tecnica": "AVL",
+    "datos": "Huéspedes=0",
+    "esperado": "Rechazar; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J007, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC008",
+    "integrante": 1,
+    "escenario": "Huéspedes en el mínimo",
+    "tecnica": "AVL",
+    "datos": "Huéspedes=1; capacidad=2",
+    "esperado": "Registrar; total B/.214.00",
+    "prerequisito": "Cliente activo; habitación J008, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC009",
+    "integrante": 1,
+    "escenario": "Huéspedes en capacidad máxima",
+    "tecnica": "AVL",
+    "datos": "Huéspedes=2; capacidad=2",
+    "esperado": "Registrar; total B/.214.00",
+    "prerequisito": "Cliente activo; habitación J009, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC010",
+    "integrante": 1,
+    "escenario": "Huéspedes sobre capacidad",
+    "tecnica": "AVL",
+    "datos": "Huéspedes=3; capacidad=2",
+    "esperado": "Rechazar por capacidad; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J010, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC011",
+    "integrante": 1,
+    "escenario": "Descuento en mínimo cero",
+    "tecnica": "AVL",
+    "datos": "Descuento=0.00",
+    "esperado": "Registrar; total B/.214.00",
+    "prerequisito": "Cliente activo; habitación J011, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC012",
+    "integrante": 1,
+    "escenario": "Descuento igual al hospedaje",
+    "tecnica": "AVL",
+    "datos": "Descuento=200.00; hospedaje=200.00",
+    "esperado": "Registrar; impuesto B/.14.00; total B/.14.00",
+    "prerequisito": "Cliente activo; habitación J012, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC013",
+    "integrante": 2,
+    "escenario": "Descuento negativo",
+    "tecnica": "AVL",
+    "datos": "Descuento=−0.01",
+    "esperado": "Rechazar; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J013, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC014",
+    "integrante": 2,
+    "escenario": "Descuento mayor que hospedaje",
+    "tecnica": "AVL",
+    "datos": "Descuento=200.01; hospedaje=200.00",
+    "esperado": "Rechazar; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J014, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC015",
+    "integrante": 2,
+    "escenario": "Descuento con tres decimales",
+    "tecnica": "CE",
+    "datos": "Descuento=0.001",
+    "esperado": "Rechazar por precisión; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J015, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC016",
+    "integrante": 2,
+    "escenario": "Observaciones de 500 caracteres",
+    "tecnica": "AVL",
+    "datos": "Observaciones=\"A\" × 500",
+    "esperado": "Registrar; total B/.214.00",
+    "prerequisito": "Cliente activo; habitación J016, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC017",
+    "integrante": 2,
+    "escenario": "Observaciones de 501 caracteres",
+    "tecnica": "AVL",
+    "datos": "Observaciones=\"A\" × 501",
+    "esperado": "Rechazar por longitud; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J017, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC018",
+    "integrante": 2,
+    "escenario": "Estado inicial no permitido",
+    "tecnica": "TD",
+    "datos": "Estado inicial=En curso (4)",
+    "esperado": "Rechazar; solo Pendiente o Confirmada",
+    "prerequisito": "Cliente activo; habitación J018, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC019",
+    "integrante": 2,
+    "escenario": "Habitación con fechas solapadas",
+    "tecnica": "TD",
+    "datos": "Existe reserva confirmada con mismo intervalo",
+    "esperado": "Rechazar segunda alta; conservar solo primera",
+    "prerequisito": "Cliente activo; habitación J019, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC020",
+    "integrante": 2,
+    "escenario": "Reservas de fechas contiguas",
+    "tecnica": "COMB",
+    "datos": "Existe [D,D+2); nueva [D+2,D+4)",
+    "esperado": "Registrar segunda alta; total B/.214.00",
+    "prerequisito": "Cliente activo; habitación J020, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC021",
+    "integrante": 2,
+    "escenario": "Habitación en mantenimiento",
+    "tecnica": "TD",
+    "datos": "Habitación activa; estado=Mantenimiento",
+    "esperado": "Rechazar; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J021, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC022",
+    "integrante": 2,
+    "escenario": "Habitación inactiva",
+    "tecnica": "TD",
+    "datos": "Habitación desactivada; otros datos válidos",
+    "esperado": "Rechazar; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J022, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC023",
+    "integrante": 2,
+    "escenario": "Supervisor intenta registrar",
+    "tecnica": "SEG",
+    "datos": "Sesión Supervisor; POST con CSRF válido",
+    "esperado": "HTTP 403; ninguna reserva nueva",
+    "prerequisito": "Cliente activo; habitación J023, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  },
+  {
+    "id": "TC024",
+    "integrante": 2,
+    "escenario": "Fecha sin formato del formulario",
+    "tecnica": "CE",
+    "datos": "Entrada=YYYYMMDD sin guiones; salida ISO válida",
+    "esperado": "HTTP 400; fecha inválida; sin nueva reserva",
+    "prerequisito": "Cliente activo; habitación J024, capacidad 2, tarifa B/.100.00; sesión autorizada salvo TC023."
+  }
+]

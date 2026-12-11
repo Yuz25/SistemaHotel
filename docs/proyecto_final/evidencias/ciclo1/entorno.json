@@ -1,0 +1,12 @@
+{
+  "ciclo": "ciclo1",
+  "inicio": "2026-12-08T17:11:12.922033-05:00",
+  "fecha_entrada_base": "2026-12-15",
+  "base_temporal": "sistema_hotelero_junit_20261208171108",
+  "puerto_db": 65411,
+  "url": "http://127.0.0.1:65412",
+  "escenarios": 24,
+  "integrantes": 2,
+  "fin": "2026-12-08T17:11:33.462654-05:00",
+  "maven_exit_code": 1
+}

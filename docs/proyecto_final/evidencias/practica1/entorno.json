@@ -1,0 +1,12 @@
+{
+  "ciclo": "practica1",
+  "inicio": "2026-12-10T18:35:08.362409-05:00",
+  "fecha_entrada_base": "2026-12-17",
+  "base_temporal": "sistema_hotelero_junit_20261210183503",
+  "puerto_db": 63009,
+  "url": "http://127.0.0.1:63010",
+  "escenarios": 24,
+  "integrantes": 2,
+  "fin": "2026-12-10T18:35:20.062407-05:00",
+  "maven_exit_code": 0
+}
