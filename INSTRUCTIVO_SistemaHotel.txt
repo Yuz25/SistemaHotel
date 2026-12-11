@@ -1,0 +1,84 @@
+SISTEMAHOTEL — INSTRUCCIONES DE INSTALACIÓN Y EJECUCIÓN
+Universidad Tecnológica de Panamá — Ingeniería de Software III
+Integrantes: Rafael Barrios y Yuzlein Araúz
+
+1. REQUISITOS
+- Windows, Python 3.10 o superior y MariaDB 10.4 o compatible.
+- Para las pruebas automatizadas: Java 17, Maven y binarios MariaDB de XAMPP.
+- Navegador web. No se requiere Apache, IIS ni Visual Studio.
+
+2. PREPARAR EL PROYECTO (PRIMERA VEZ)
+Extraer el proyecto y abrir PowerShell en la carpeta SistemaHotel, donde se encuentra run.py.
+Ejecutar cada comando por separado:
+
+py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+New-Item -ItemType Directory -Path instance -Force
+
+Si instance/config.json no existe, ejecutar:
+Copy-Item config.example.json instance/config.json
+
+Iniciar MariaDB (MySQL en el panel de XAMPP, si se utiliza XAMPP).
+Editar instance/config.json con los datos de conexión de la instalación local: DB_HOST, DB_PORT, DB_NAME, DB_USER y DB_PASSWORD.
+
+3. CONFIGURAR LA BASE DE DATOS
+Para una instalación nueva, crear una base vacía en MariaDB (por ejemplo, sistema_hotelero), indicar su nombre en instance/config.json y ejecutar:
+
+.\.venv\Scripts\python.exe -m flask --app hotel init-db
+.\.venv\Scripts\python.exe -m flask --app hotel create-admin
+
+El segundo comando solicita los datos y la contraseña de la cuenta administradora.
+Si se dispone de una base existente del proyecto, omitir init-db y utilizar una cuenta activa. No importar el esquema sobre una base en uso.
+
+Comprobar la conexión:
+.\.venv\Scripts\python.exe -m flask --app hotel check-db
+
+4. EJECUTAR LA APLICACIÓN WEB
+Desde la carpeta principal:
+
+.\.venv\Scripts\python.exe run.py
+
+Abrir en el navegador: http://127.0.0.1:5000
+Iniciar sesión con la cuenta administradora creada o una cuenta activa existente.
+Mantener abierta la terminal mientras se utiliza la aplicación. Para detenerla, pulsar Ctrl+C.
+La aplicación se ejecuta localmente mediante Waitress; no es un sitio publicado en Internet.
+
+5. FUNCIONALIDADES DISPONIBLES
+Clientes, habitaciones, reservas, check-in, check-out, servicios, consumos, pagos, comprobantes, reportes y usuarios.
+En una base nueva, registrar clientes y habitaciones antes de crear reservas.
+
+6. EJECUTAR LAS PRUEBAS AUTOMATIZADAS
+Comprobar que la carpeta pruebas_junit contiene pom.xml, escenarios.json y src/test/java. Si falta, extraer el respaldo pruebas_junit_restauradas.zip en la raíz del proyecto.
+Comprobar las herramientas:
+
+java -version
+mvn -version
+
+Desde la raíz del proyecto, ejecutar:
+.\.venv\Scripts\python.exe tools/run_junit.py --cycle revision_docente1
+
+El ejecutor prepara una base aislada, inicia la aplicación de prueba y ejecuta los 24 escenarios de JUnit. No utiliza la base habitual para registrar datos de prueba.
+Si MariaDB de XAMPP está en otra ubicación, indicar la carpeta de binarios mediante --mysql-bin, por ejemplo:
+.\.venv\Scripts\python.exe tools/run_junit.py --cycle revision_docente2 --mysql-bin "D:\xampp\mysql\bin"
+
+Usar un identificador de ciclo nuevo en cada ejecución.
+Resultado esperado: 24 pruebas, 0 fallos, 0 errores y BUILD SUCCESS.
+
+7. CONSULTAR RESULTADOS Y CÓDIGO
+Evidencias de la nueva ejecución:
+docs/proyecto_final/evidencias/revision_docente1/
+Consultar maven.log, los reportes Surefire y las respuestas HTML en http/.
+Las respuestas HTML guardadas pueden aparecer sin estilos al abrirlas localmente.
+
+Código de las pruebas:
+pruebas_junit/src/test/java/pa/utp/hotel/Integrante1Test.java
+pruebas_junit/src/test/java/pa/utp/hotel/Integrante2Test.java
+
+8. SOLUCIÓN DE PROBLEMAS
+- Error de conexión: comprobar MariaDB y los datos de instance/config.json.
+- Puerto 5000 ocupado: ejecutar $env:HOTEL_PORT = '5001' antes de run.py y abrir http://127.0.0.1:5001.
+- Maven no reconocido: instalar Maven y configurar PATH.
+- Dependencias Python ausentes: repetir la instalación de requirements.txt.
+- Para más detalles, consultar README.md incluido en el proyecto.
+
+Nota: no distribuir instance/config.json con credenciales reales ni instance/secret.key. Cada instalación debe tener su propia configuración local.
